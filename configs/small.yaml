@@ -1,0 +1,27 @@
+model:
+  vocab_size: 50257
+  n_layer: 4
+  n_head: 4
+  d_model: 128
+  d_ff: 512
+  max_seq_len: 128
+  dropout: 0.1
+
+train:
+  batch_size: 8
+  lr: 3.0e-4
+  weight_decay: 0.01
+  max_steps: 200
+  eval_interval: 50
+  eval_iters: 10
+  grad_clip: 1.0
+  warmup_steps: 20
+  seed: 42
+  device: cpu
+  ckpt_dir: checkpoints
+
+data:
+  dataset: Salesforce/wikitext
+  subset: wikitext-2-raw-v1
+  tokenizer: gpt2
+  seq_len: 128
